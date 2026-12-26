@@ -1,0 +1,10 @@
+resource "azurerm_storage_account" "sa" {
+  for_each                 = var.sa
+  name                     = each.value.name
+  resource_group_name      = var.rg_names[each.value.rg_key]
+  location                 = var.rg_locations[each.value.rg_key]
+  account_tier             = each.value.account_tier
+  account_replication_type = each.value.account_replication_type
+  min_tls_version          = "TLS1_2"
+  tags                     = each.value.tags
+}
